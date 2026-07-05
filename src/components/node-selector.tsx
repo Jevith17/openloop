@@ -39,6 +39,12 @@ const triggerNodes: NodeTypeOption[] = [
     description: "Runs the flow when a Google Form is submitted",
     icon: "/logos/googleform.svg",
   },
+  {
+    type: NodeType.RAZORPAY_TRIGGER,
+    label: "Razorpay Event",
+    description: "Runs the flow when a Razorpay Event is captured",
+    icon: "/logos/razorpay.svg",
+  },
 ];
 
 const executionNodes: NodeTypeOption[] = [

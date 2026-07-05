@@ -11,9 +11,9 @@ Handlebars.registerHelper("json", (context) => {
 });
 
 type HttpRequestData = {
-  variableName: string;
-  endpoint: string;
-  method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
+  variableName?: string;
+  endpoint?: string;
+  method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
   body?: string;
 };
 
@@ -52,14 +52,20 @@ export const httpRequestExecutor: NodeExecutor<HttpRequestData> = async ({
     throw new NonRetriableError("HTTP Request node: Method not configured");
   }
 
+  // Capture narrowed, validated values as locals so they stay typed
+  // correctly inside the step.run closure below.
+  const endpoint = data.endpoint;
+  const variableName = data.variableName;
+  const method = data.method;
+  const body = data.body;
+
   try {
     const result = await step.run("http-request", async () => {
-      const endpoint = Handlebars.compile(data.endpoint)(context);
-      const method = data.method;
+      const compiledEndpoint = Handlebars.compile(endpoint)(context);
       const options: KyOptions = { method };
 
       if (["POST", "PUT", "PATCH"].includes(method)) {
-        const resolved = Handlebars.compile(data.body || "{}")(context);
+        const resolved = Handlebars.compile(body || "{}")(context);
         JSON.parse(resolved);
         options.body = resolved;
         options.headers = {
@@ -67,7 +73,7 @@ export const httpRequestExecutor: NodeExecutor<HttpRequestData> = async ({
         };
       }
 
-      const response = await ky(endpoint, options);
+      const response = await ky(compiledEndpoint, options);
       const contentType = response.headers.get("content-type");
       const responseData = contentType?.includes("application/json")
         ? await response.json()
@@ -83,7 +89,7 @@ export const httpRequestExecutor: NodeExecutor<HttpRequestData> = async ({
 
       return {
         ...context,
-        [data.variableName]: responsePayload,
+        [variableName]: responsePayload,
       };
     });
 
