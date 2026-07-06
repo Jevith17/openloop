@@ -10,6 +10,7 @@ import { geminiChannel } from "@/inngest/channels/gemini";
 
 type GeminiNodeData = {
   variableName?: string;
+  credentialId?: string;
   systemPrompt?: string;
   userPrompt?: string;
 };
@@ -48,7 +49,7 @@ export const GeminiNode = memo((props: NodeProps<GeminiNodeType>) => {
 
   const nodeData = props.data;
   const description = nodeData?.userPrompt
-    ? `gemini-2.5-flash: ${nodeData.userPrompt.slice(0, 50)}...`
+    ? `gemini-2.0-flash: ${nodeData.userPrompt.slice(0, 50)}...`
     : "Not configured";
 
   return (
