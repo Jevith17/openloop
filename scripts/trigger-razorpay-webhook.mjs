@@ -6,7 +6,7 @@
 // Simulates what Razorpay's servers send to your webhook endpoint, signed
 // exactly the way Razorpay signs real events, so your signature
 // verification logic gets exercised for real — the direct equivalent of
-// `stripe trigger payment_intent.succeeded`.
+// `razorpay trigger payment_intent.succeeded`.
 
 import crypto from "crypto";
 
