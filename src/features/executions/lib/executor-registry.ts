@@ -13,7 +13,7 @@ import { slackExecutor } from "../components/slack/executor";
 export const executorRegistry: Record<NodeType, NodeExecutor> = {
   [NodeType.INITIAL]: manualTriggerExecutor,
   [NodeType.MANUAL_TRIGGER]: manualTriggerExecutor,
-  [NodeType.HTTP_REQUEST]: httpRequestExecutor, // TODO: fix types
+  [NodeType.HTTP_REQUEST]: httpRequestExecutor, 
   [NodeType.GOOGLE_FORM_TRIGGER]: googleFormTriggerExecutor,
   [NodeType.RAZORPAY_TRIGGER]: razorpayTriggerExecutor,
   [NodeType.GEMINI]: geminiExecutor,
