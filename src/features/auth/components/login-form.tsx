@@ -47,9 +47,10 @@ export function LoginForm() {
   const signInGithub = async () => {
     await authClient.signIn.social({
       provider: "github",
+      callbackURL: "/workflows",
     }, {
       onSuccess: () => {
-        router.push("/");
+        router.push("/workflows");
       },
       onError: () => {
         toast.error("Something went wrong");
@@ -60,9 +61,10 @@ export function LoginForm() {
   const signInGoogle = async () => {
     await authClient.signIn.social({
       provider: "google",
+      callbackURL: "/workflows",
     }, {
       onSuccess: () => {
-        router.push("/");
+        router.push("/workflows");
       },
       onError: () => {
         toast.error("Something went wrong");
@@ -74,10 +76,10 @@ export function LoginForm() {
     await authClient.signIn.email({
       email: values.email,
       password: values.password,
-      callbackURL: "/",
+      callbackURL: "/workflows",
     }, {
       onSuccess: () => {
-        router.push("/");
+        router.push("/workflows");
       },
       onError: (ctx) => {
         toast.error(ctx.error.message);

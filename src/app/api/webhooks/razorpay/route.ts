@@ -1,4 +1,4 @@
-import crypto from "crypto";
+import crypto from "node:crypto";
 import { sendWorkflowExecution } from "@/inngest/utils";
 import { type NextRequest, NextResponse } from "next/server";
 
@@ -18,13 +18,26 @@ export async function POST(request: NextRequest) {
     const signature = request.headers.get("x-razorpay-signature");
     const webhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET;
 
-    if (webhookSecret && signature) {
+    if (webhookSecret) {
+      if (!signature) {
+        return NextResponse.json(
+          { success: false, error: "Missing webhook signature" },
+          { status: 401 },
+        );
+      }
+
       const expectedSignature = crypto
         .createHmac("sha256", webhookSecret)
         .update(rawBody)
         .digest("hex");
 
-      if (expectedSignature !== signature) {
+      const expectedBuffer = Buffer.from(expectedSignature, "utf8");
+      const signatureBuffer = Buffer.from(signature, "utf8");
+
+      if (
+        expectedBuffer.length !== signatureBuffer.length ||
+        !crypto.timingSafeEqual(expectedBuffer, signatureBuffer)
+      ) {
         return NextResponse.json(
           { success: false, error: "Invalid webhook signature" },
           { status: 401 },
@@ -39,7 +52,7 @@ export async function POST(request: NextRequest) {
 
     const razorpayData = {
       // Event metadata
-      eventId: body.event_id,
+      eventId: request.headers.get("x-razorpay-event-id") || body.event_id,
       eventType: body.event,
       timestamp: body.created_at,
       accountId: body.account_id,

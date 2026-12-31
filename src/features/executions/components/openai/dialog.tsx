@@ -139,7 +139,7 @@ export const OpenAiDialog = ({
                   <FormLabel>OpenAI Credential</FormLabel>
                   <Select
                     onValueChange={field.onChange}
-                    defaultValue={field.value}
+                    value={field.value}
                     disabled={
                       isLoadingCredentials
                       || !credentials?.length
